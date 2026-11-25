@@ -58,8 +58,7 @@ DATA = ROOT / "data" / "raw"
 FIG = ROOT / "notebooks" / "figures"
 FIG.mkdir(parents=True, exist_ok=True)
 
-print("DATA =", DATA)
-print("exists:", DATA.exists())
+print("data/raw exists:", DATA.exists())
 """
     ),
     md(
@@ -162,7 +161,7 @@ for name, weight in tasks[0]["criteria"]:
     ),
     code(
         """rows = []
-for item in checks_scored:
+for item in checks_parsed:
     answer = item.get("answer", "")
     scores = item.get("criteria_results") or item.get("criteria_result") or []
     rows.append(
@@ -177,17 +176,17 @@ for item in checks_scored:
         }
     )
 
-scored_df = pd.DataFrame(rows)
-scored_df
+labeled_df = pd.DataFrame(rows)
+labeled_df
 """
     ),
     code(
         """fig, axes = plt.subplots(1, 2, figsize=(11, 4))
-sns.histplot(scored_df["n_words"], bins=8, ax=axes[0], color="#4C78A8")
+sns.histplot(labeled_df["n_words"], bins=8, ax=axes[0], color="#4C78A8")
 axes[0].set_title("Длина ответа студента (слова)")
 axes[0].set_xlabel("слов в answer")
 
-sns.barplot(data=scored_df, x="task_id", y="n_words", ax=axes[1], color="#F58518", errorbar=None)
+sns.barplot(data=labeled_df, x="task_id", y="n_words", ax=axes[1], color="#F58518", errorbar=None)
 axes[1].set_title("Длина ответа по заданию")
 axes[1].tick_params(axis="x", rotation=20)
 axes[1].set_xlabel("")
@@ -195,9 +194,9 @@ plt.tight_layout()
 fig.savefig(FIG / "scored_answer_lengths.png", dpi=140, bbox_inches="tight")
 plt.show()
 
-print(scored_df[["n_words", "n_positive", "feedback_words"]].describe().round(1))
-print("\\nПустые feedback:", int((~scored_df["has_feedback"]).sum()))
-print("Работ по заданиям:\\n", scored_df["task_id"].value_counts().to_string())
+print(labeled_df[["n_words", "n_positive", "feedback_words"]].describe().round(1))
+print("\\nПустые feedback:", int((~labeled_df["has_feedback"]).sum()))
+print("Работ по заданиям:\\n", labeled_df["task_id"].value_counts().to_string())
 """
     ),
     md(
@@ -206,7 +205,7 @@ print("Работ по заданиям:\\n", scored_df["task_id"].value_counts(
     ),
     code(
         """crit_rows = []
-for item in checks_scored:
+for item in checks_parsed:
     scores = item.get("criteria_results") or item.get("criteria_result") or []
     for name, score in scores:
         crit_rows.append({"task_id": item["task_id"], "criterion": name, "score": int(score)})
@@ -224,7 +223,7 @@ plot_df = balance.sort_values("mean")
 ax.barh(plot_df["criterion"], plot_df["mean"], color="#54A24B")
 ax.set_xlim(0, 1)
 ax.set_xlabel("доля выполненных (score=1)")
-ax.set_title("Баланс меток по критериям (checks_scored)")
+ax.set_title("Баланс меток по критериям (checks_parsed)")
 plt.tight_layout()
 fig.savefig(FIG / "criteria_positive_rate.png", dpi=140, bbox_inches="tight")
 plt.show()
@@ -271,7 +270,7 @@ diff_df.head(10)
 """
     ),
     md(
-        """**Вывод.** Между `checks_parsed` и `checks_scored` есть расхождения по критериям. Для валидации нужно явно зафиксировать ground truth. Дальше в этом ноутбуке используем `checks_scored.jsonl`.
+        """**Вывод.** Ответы в двух файлах одни и те же, баллы расходятся. Имени проверяющего в файлах нет. У части эссе в `checks_parsed` в комментарии написано «N/10», и сумма критериев равна этой N. `checks_scored` — более длинный второй отзыв, его баллы чаще ниже. Эталон для MAE и F1 — `checks_parsed.jsonl`.
 """
     ),
     md(
@@ -282,15 +281,14 @@ diff_df.head(10)
     ),
     code(
         r"""def load_ru_text(path: Path) -> str:
-    text = path.read_text(encoding="utf-8", errors="replace").strip()
+    text = path.read_text(encoding="utf-8").strip()
     if "output_preview" in text[:100]:
         match = re.search(r'"output_preview"\s*:\s*"(.*)"\s*$', text, flags=re.S)
         if match:
-            raw = match.group(1)
-            try:
-                return bytes(raw, "utf-8").decode("unicode_escape")
-            except Exception:
-                return raw.replace("\\n", "\n").replace('\\"', '"')
+            # Сырые переводы строк внутри JSON-строки.
+            # unicode_escape портит UTF-8, поэтому распаковываем через json.loads.
+            body = match.group(1).replace("\r\n", "\n").replace("\r", "\n").replace("\n", "\\n")
+            return json.loads('"' + body + '"')
     return text
 
 
@@ -394,12 +392,12 @@ print(pdf_df[["file", "size_mb", "extracted_words", "looks_empty"]].to_string(in
     md(
         """## 5. Связь с метриками качества
 
-Считаем простые статистики по критериям на `checks_scored`. Полный прогон LLM здесь не делаем. В ДЗ1 уже выбраны MAE, Precision, Recall, F1 и HITL-метрики.
+Считаем суммы баллов эталона `checks_parsed`. Полный прогон LLM здесь не делаем. Основной MAE — по сумме критериев (шкала 0–10). F1 — macro по критериям, где есть и 0, и 1. Для MVP на английском тесте достаточно MAE суммы не выше 2.
 """
     ),
     code(
         """tmp = []
-for i, item in enumerate(checks_scored):
+for i, item in enumerate(checks_parsed):
     scores = item.get("criteria_results") or []
     total = sum(int(s) for _, s in scores)
     tmp.append(
@@ -461,8 +459,8 @@ print(f"Глобальная доля положительных меток: {cr
     md(
         """## 7. Что это значит для следующих этапов
 
-- **Подготовка данных:** зафиксировать `checks_scored` как ground truth для EN-бейзлайна; русские md/PDF держать отдельно как unlabeled / style corpus.
-- **Модели:** валидацию делать по `task_id` и работе целиком; метрики — MAE, F1 и HITL-принятие черновика.
+- **Подготовка данных:** эталон баллов — `checks_parsed`. Промпт настраиваем на двух работах, по одной на задание. Итоговые MAE и macro-F1 — на остальных шести. Русские md/PDF без баллов: MAE по ним не считаем, пока преподаватель не разметит 20–30 работ.
+- **Модели:** работу не режем между настройкой и проверкой. Метрики — MAE суммы, macro-F1 и принятие черновика преподавателем.
 - **Специфичные этапы:** парсинг PDF, PII-фильтр и structured output под рубрику обязательны из-за картины данных выше.
 
 Описание этапов будет дописано в `docs/ml_system_design_doc.md` (раздел 2.3) в рамках ДЗ2.
