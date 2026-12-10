@@ -1,0 +1,117 @@
+{
+  "mode": "tune",
+  "model": "openai/gpt-oss-120b",
+  "prompts_sha256_12": "231e69fde27e",
+  "works": [
+    {
+      "task_id": "science_essay_250",
+      "true": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "baseline": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "baseline_unparsable": 0,
+      "main": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      "main_invalid_json": false,
+      "main_none_points": 0
+    },
+    {
+      "task_id": "book_review_150_180",
+      "true": [
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      "baseline": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1
+      ],
+      "baseline_unparsable": 0,
+      "main": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "main_invalid_json": false,
+      "main_none_points": 0
+    }
+  ],
+  "baseline_metrics": {
+    "mae_sum": 2.5,
+    "macro_f1": 0.733,
+    "criteria_with_both_classes": 5,
+    "criteria_all_ones_in_truth": [
+      2,
+      3,
+      5,
+      7,
+      8
+    ],
+    "criterion_accuracy": 0.65
+  },
+  "main_metrics": {
+    "mae_sum": 3,
+    "macro_f1": 1.0,
+    "criteria_with_both_classes": 5,
+    "criteria_all_ones_in_truth": [
+      2,
+      3,
+      5,
+      7,
+      8
+    ],
+    "criterion_accuracy": 0.7
+  }
+}
