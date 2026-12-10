@@ -1,0 +1,283 @@
+{
+  "mode": "eval",
+  "model": "openai/gpt-oss-120b",
+  "prompts_sha256_12": "25d797cba79d",
+  "works": [
+    {
+      "task_id": "science_essay_250",
+      "true": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "baseline": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "baseline_unparsable": 0,
+      "main": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "main_invalid_json": false,
+      "main_none_points": 0
+    },
+    {
+      "task_id": "science_essay_250",
+      "true": [
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "baseline": [
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "baseline_unparsable": 0,
+      "main": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "main_invalid_json": true,
+      "main_none_points": 10
+    },
+    {
+      "task_id": "book_review_150_180",
+      "true": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "baseline": [
+        0,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "baseline_unparsable": 0,
+      "main": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "main_invalid_json": false,
+      "main_none_points": 0
+    },
+    {
+      "task_id": "book_review_150_180",
+      "true": [
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      "baseline": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "baseline_unparsable": 0,
+      "main": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "main_invalid_json": false,
+      "main_none_points": 0
+    },
+    {
+      "task_id": "book_review_150_180",
+      "true": [
+        0,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "baseline": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "baseline_unparsable": 0,
+      "main": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "main_invalid_json": true,
+      "main_none_points": 10
+    },
+    {
+      "task_id": "book_review_150_180",
+      "true": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "baseline": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "baseline_unparsable": 0,
+      "main": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "main_invalid_json": false,
+      "main_none_points": 0
+    }
+  ],
+  "baseline_metrics": {
+    "mae_sum": 1.833,
+    "macro_f1": 0.806,
+    "criteria_with_both_classes": 6,
+    "criteria_all_ones_in_truth": [
+      2,
+      3,
+      7,
+      8
+    ],
+    "criterion_accuracy": 0.717
+  },
+  "main_metrics": {
+    "mae_sum": 3,
+    "macro_f1": 0.833,
+    "criteria_with_both_classes": 6,
+    "criteria_all_ones_in_truth": [
+      2,
+      3,
+      7,
+      8
+    ],
+    "criterion_accuracy": 0.667
+  }
+}
