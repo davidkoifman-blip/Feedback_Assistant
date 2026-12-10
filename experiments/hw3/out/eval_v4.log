@@ -1,0 +1,129 @@
+science_essay_250: true=10 baseline=10 main=10 attempts=1
+  HTTP 429, waiting 6s
+  HTTP 429, waiting 1s
+  HTTP 429, waiting 4s
+  HTTP 429, waiting 2s
+  HTTP 429, waiting 8s
+  HTTP 429, waiting 2s
+  HTTP 429, waiting 1s
+  HTTP 429, waiting 8s
+  main attempt 1 failed: HTTP 400: {"error":{"message":"Failed to generate JSON. Please adjust your prompt. See 'failed_generation' for more deta
+  HTTP 429, waiting 8s
+  HTTP 429, waiting 5s
+  main attempt 2 failed: HTTP 400: {"error":{"message":"Failed to generate JSON. Please adjust your prompt. See 'failed_generation' for more deta
+  main attempt 3 failed: Model returned an invalid review structure
+  HTTP 429, waiting 12s
+  HTTP 429, waiting 4s
+  main attempt 4 failed: HTTP 400: {"error":{"message":"Failed to generate JSON. Please adjust your prompt. See 'failed_generation' for more deta
+  HTTP 429, waiting 6s
+  main attempt 5 failed: HTTP 400: {"error":{"message":"Failed to generate JSON. Please adjust your prompt. See 'failed_generation' for more deta
+science_essay_250: true=7 baseline=6 main=FAILED attempts=5
+  HTTP 429, waiting 8s
+  HTTP 429, waiting 2s
+  HTTP 429, waiting 5s
+  HTTP 429, waiting 11s
+  HTTP 429, waiting 4s
+  HTTP 429, waiting 3s
+  HTTP 429, waiting 8s
+  HTTP 429, waiting 3s
+  HTTP 429, waiting 2s
+  HTTP 429, waiting 10s
+  main attempt 1 failed: Model returned an invalid review structure
+  HTTP 429, waiting 18s
+  main attempt 2 failed: HTTP 400: {"error":{"message":"Failed to generate JSON. Please adjust your prompt. See 'failed_generation' for more deta
+  HTTP 429, waiting 3s
+  HTTP 429, waiting 3s
+  main attempt 3 failed: Model returned an invalid review structure
+  HTTP 429, waiting 12s
+  main attempt 4 failed: Model returned an invalid review structure
+  HTTP 429, waiting 20s
+  HTTP 429, waiting 2s
+  main attempt 5 failed: HTTP 400: {"error":{"message":"Failed to generate JSON. Please adjust your prompt. See 'failed_generation' for more deta
+book_review_150_180: true=10 baseline=7 main=FAILED attempts=5
+  HTTP 429, waiting 6s
+  HTTP 429, waiting 2s
+  HTTP 429, waiting 6s
+  HTTP 429, waiting 5s
+  HTTP 429, waiting 4s
+  HTTP 429, waiting 10s
+book_review_150_180: true=5 baseline=1 main=2 attempts=1
+  HTTP 429, waiting 3s
+  HTTP 429, waiting 2s
+  HTTP 429, waiting 2s
+  HTTP 429, waiting 7s
+  HTTP 429, waiting 2s
+  HTTP 429, waiting 5s
+  HTTP 429, waiting 3s
+  HTTP 429, waiting 2s
+  HTTP 429, waiting 2s
+  HTTP 429, waiting 4s
+  HTTP 429, waiting 7s
+  main attempt 1 failed: HTTP 400: {"error":{"message":"Failed to generate JSON. Please adjust your prompt. See 'failed_generation' for more deta
+  HTTP 429, waiting 13s
+book_review_150_180: true=7 baseline=3 main=6 attempts=2
+  HTTP 429, waiting 4s
+  HTTP 429, waiting 6s
+  HTTP 429, waiting 11s
+  HTTP 429, waiting 7s
+  HTTP 429, waiting 5s
+  HTTP 429, waiting 4s
+  HTTP 429, waiting 5s
+book_review_150_180: true=10 baseline=9 main=10 attempts=1
+{
+  "main_failed_works": 2,
+  "baseline_metrics_all": {
+    "works": 6,
+    "mae_sum": 2.167,
+    "macro_f1": 0.787,
+    "criteria_with_both_classes": 6,
+    "criteria_all_ones_in_truth": [
+      2,
+      3,
+      7,
+      8
+    ],
+    "criterion_accuracy": 0.683
+  },
+  "main_metrics_all_failures_as_zero": {
+    "works": 6,
+    "mae_sum": 3.5,
+    "macro_f1": 0.718,
+    "criteria_with_both_classes": 6,
+    "criteria_all_ones_in_truth": [
+      2,
+      3,
+      7,
+      8
+    ],
+    "criterion_accuracy": 0.583
+  },
+  "baseline_metrics_valid_works": {
+    "works": 4,
+    "mae_sum": 2.25,
+    "macro_f1": 0.813,
+    "criteria_with_both_classes": 5,
+    "criteria_all_ones_in_truth": [
+      2,
+      3,
+      7,
+      8,
+      10
+    ],
+    "criterion_accuracy": 0.725
+  },
+  "main_metrics_valid_works": {
+    "works": 4,
+    "mae_sum": 1,
+    "macro_f1": 0.893,
+    "criteria_with_both_classes": 5,
+    "criteria_all_ones_in_truth": [
+      2,
+      3,
+      7,
+      8,
+      10
+    ],
+    "criterion_accuracy": 0.8
+  }
+}
+saved: /Users/timelysoftwork/myLegal/Feedback_Assistant/experiments/hw3/out/eval_v4.json

@@ -1,0 +1,68 @@
+{
+  "mode": "eval",
+  "label": "v6",
+  "model": "openai/gpt-oss-120b",
+  "prompts_sha256_12": "25d797cba79d",
+  "main_attempts_max": 5,
+  "works": [
+    {
+      "task_id": "science_essay_250",
+      "true": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "baseline": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "baseline_unparsable": 0,
+      "main": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "main_attempts": 1,
+      "main_error": null,
+      "main_salvaged": false,
+      "cost": {
+        "baseline": {
+          "calls": 10,
+          "seconds": 8.78,
+          "prompt_tokens": 5065,
+          "completion_tokens": 1500
+        },
+        "main": {
+          "calls": 1,
+          "seconds": 3.44,
+          "prompt_tokens": 1003,
+          "completion_tokens": 1243
+        }
+      }
+    }
+  ],
+  "complete": false,
+  "works_done": 1
+}
