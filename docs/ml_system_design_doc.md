@@ -523,6 +523,11 @@ flowchart TD
 
 **Диаграмма**
 
+![Архитектура сервиса Feedback Assistant](figures/architecture.png)
+
+<details>
+<summary>Исходник диаграммы (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
   subgraph client [Клиенты]
@@ -560,6 +565,8 @@ flowchart TB
   API -->|статус, черновик, решение| DB
   MET --- DB
 ```
+
+</details>
 
 Студент к сервису доступа не имеет. Черновик видит только преподаватель. Оценку в журнал Moodle сервис не пишет: такой ручки нет вообще.
 
