@@ -524,7 +524,7 @@ flowchart TD
 **Диаграмма**
 
 ```mermaid
-flowchart LR
+flowchart TB
   subgraph client [Клиенты]
     T[Преподаватель: экран пилота]
     M[Плагин Moodle, позже]
