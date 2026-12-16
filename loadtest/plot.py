@@ -14,6 +14,9 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "loadtest" / "out"
 FIG = ROOT / "docs" / "figures"
 BLUE, ORANGE = "#257de0", "#f47230"  # categorical slots 1-2
+# Main runs: container limited to the pilot VM size (loadtest/run_docker.sh).
+PREFIX = "vm2_"
+STAND = "контейнер 2 vCPU / 4 ГБ"
 TEXT, MUTED, GRID = "#191919", "#666666", "#e6e6e6"
 
 
@@ -49,8 +52,8 @@ def end_label(ax, x, y, text, color) -> None:
 
 def open_loop() -> None:
     runs = [
-        ("8 воркеров", load("open_w8.json"), BLUE),
-        ("16 воркеров", load("open_w16.json"), ORANGE),
+        ("8 воркеров", load(f"{PREFIX}open_w8.json"), BLUE),
+        ("16 воркеров", load(f"{PREFIX}open_w16.json"), ORANGE),
     ]
     fig, (left, right) = plt.subplots(1, 2, figsize=(11, 4.2))
     rates = [r["rate_per_s"] for r in runs[0][1]["results"]]
@@ -85,7 +88,7 @@ def open_loop() -> None:
     for ax in (left, right):
         ax.set_xlim(right=max(rates) * 1.25)
     fig.suptitle(
-        "Открытая нагрузка, 30 с на уровень, LLM-заглушка 3.4 с",
+        f"Открытая нагрузка, 30 с на уровень, LLM-заглушка 3.4 с, {STAND}",
         x=0.01,
         ha="left",
         fontsize=9,
@@ -97,7 +100,7 @@ def open_loop() -> None:
 
 
 def closed_loop() -> None:
-    run = load("closed_w8.json")["results"]
+    run = load(f"{PREFIX}closed_w8.json")["results"]
     users = [r["users"] for r in run]
     fig, (left, right) = plt.subplots(1, 2, figsize=(11, 4.2))
     p50 = [r["e2e_p50_s"] for r in run]
@@ -122,7 +125,7 @@ def closed_loop() -> None:
         ax.set_ylim(bottom=0)
         ax.set_xlim(right=users[-1] * 1.6)
     fig.suptitle(
-        "Закрытая нагрузка, 8 воркеров, LLM-заглушка 3.4 с",
+        f"Закрытая нагрузка, 8 воркеров, LLM-заглушка 3.4 с, {STAND}",
         x=0.01,
         ha="left",
         fontsize=9,
