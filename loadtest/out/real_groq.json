@@ -1,0 +1,29 @@
+{
+  "scenario": "open",
+  "note": "real Groq gpt-oss-120b, free tier, 8 workers",
+  "duration_s": 30.0,
+  "service": {
+    "backend": "groq",
+    "model": "openai/gpt-oss-120b",
+    "workers": 8,
+    "queue_max": 200
+  },
+  "results": [
+    {
+      "rate_per_s": 0.2,
+      "sent": 9,
+      "drain_s": 155.4,
+      "completed": 4,
+      "throughput_per_s": 0.022,
+      "e2e_p50_s": 22.938,
+      "e2e_p95_s": 150.865,
+      "e2e_p99_s": 166.552,
+      "e2e_mean_s": 55.3,
+      "submit_p50_ms": 4.374,
+      "submit_p95_ms": 5.134,
+      "rejected_503": 0,
+      "failed_reviews": 5,
+      "http_errors": 0
+    }
+  ]
+}
