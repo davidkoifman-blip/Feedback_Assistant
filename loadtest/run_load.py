@@ -212,6 +212,9 @@ async def main() -> None:
             row = await open_loop(args.url, level, args.duration, works)
         print(json.dumps(row), flush=True)
         results.append(row)
+    async with httpx.AsyncClient(base_url=args.url) as client:
+        # Service-side counters (LLM errors, invalid JSON attempts) after the run.
+        metrics_after = (await client.get("/metrics")).json()
     report = {
         "scenario": args.scenario,
         "note": args.note,
@@ -220,6 +223,7 @@ async def main() -> None:
             k: service[k] for k in ("backend", "model", "workers", "queue_max")
         },
         "results": results,
+        "metrics_after": metrics_after,
     }
     Path(args.out).write_text(json.dumps(report, indent=2), encoding="utf-8")
 
