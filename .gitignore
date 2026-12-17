@@ -12,3 +12,7 @@ bad_example.py
 .env
 .env.*
 !.env.example
+
+# service state
+var/
+*.sqlite3*

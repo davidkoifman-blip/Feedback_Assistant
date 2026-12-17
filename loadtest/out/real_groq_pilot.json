@@ -1,0 +1,58 @@
+{
+  "scenario": "open",
+  "note": "real Groq gpt-oss-120b, free tier, 2 workers, pilot peak rate 0.03/s",
+  "duration_s": 600.0,
+  "service": {
+    "backend": "groq",
+    "model": "openai/gpt-oss-120b",
+    "workers": 2,
+    "queue_max": 200
+  },
+  "results": [
+    {
+      "rate_per_s": 0.03,
+      "sent": 18,
+      "drain_s": 37.4,
+      "completed": 15,
+      "throughput_per_s": 0.024,
+      "e2e_p50_s": 8.7,
+      "e2e_p95_s": 56.766,
+      "e2e_p99_s": 61.243,
+      "e2e_mean_s": 18.801,
+      "submit_p50_ms": 7.229,
+      "submit_p95_ms": 15.802,
+      "rejected_503": 0,
+      "failed_reviews": 3,
+      "http_errors": 0
+    }
+  ],
+  "metrics_after": {
+    "backend": "groq",
+    "model": "openai/gpt-oss-120b",
+    "workers": 2,
+    "queue_size": 0,
+    "queue_max": 200,
+    "reviews_by_status": {
+      "done": 15,
+      "failed": 3
+    },
+    "decisions": {},
+    "uptime_s": 641,
+    "rejected_queue_full": 0,
+    "llm_errors": 10,
+    "invalid_json_attempts": 15,
+    "pii_blocked": 0,
+    "queue_wait_s": {
+      "p50": 0.001,
+      "p95": 25.415
+    },
+    "llm_s": {
+      "p50": 6.258,
+      "p95": 56.238
+    },
+    "total_s": {
+      "p50": 11.674,
+      "p95": 62.198
+    }
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "scenario": "open",
+  "note": "docker --cpus 2 --memory 4g, mock LLM, 8 workers",
+  "duration_s": 30.0,
+  "service": {
+    "backend": "mock",
+    "model": "openai/gpt-oss-120b",
+    "workers": 8,
+    "queue_max": 200
+  },
+  "results": [
+    {
+      "rate_per_s": 0.5,
+      "sent": 17,
+      "drain_s": 4.5,
+      "completed": 17,
+      "throughput_per_s": 0.493,
+      "e2e_p50_s": 3.109,
+      "e2e_p95_s": 4.929,
+      "e2e_p99_s": 4.969,
+      "e2e_mean_s": 3.295,
+      "submit_p50_ms": 8.873,
+      "submit_p95_ms": 11.108,
+      "rejected_503": 0,
+      "failed_reviews": 0,
+      "http_errors": 0
+    },
+    {
+      "rate_per_s": 1.0,
+      "sent": 29,
+      "drain_s": 4.8,
+      "completed": 29,
+      "throughput_per_s": 0.833,
+      "e2e_p50_s": 4.141,
+      "e2e_p95_s": 6.463,
+      "e2e_p99_s": 8.26,
+      "e2e_mean_s": 4.248,
+      "submit_p50_ms": 9.095,
+      "submit_p95_ms": 13.752,
+      "rejected_503": 0,
+      "failed_reviews": 0,
+      "http_errors": 0
+    },
+    {
+      "rate_per_s": 2.0,
+      "sent": 50,
+      "drain_s": 4.3,
+      "completed": 50,
+      "throughput_per_s": 1.46,
+      "e2e_p50_s": 3.231,
+      "e2e_p95_s": 4.919,
+      "e2e_p99_s": 5.546,
+      "e2e_mean_s": 3.407,
+      "submit_p50_ms": 7.672,
+      "submit_p95_ms": 11.954,
+      "rejected_503": 0,
+      "failed_reviews": 0,
+      "http_errors": 0
+    },
+    {
+      "rate_per_s": 3.0,
+      "sent": 94,
+      "drain_s": 13.7,
+      "completed": 94,
+      "throughput_per_s": 2.151,
+      "e2e_p50_s": 7.254,
+      "e2e_p95_s": 11.151,
+      "e2e_p99_s": 12.376,
+      "e2e_mean_s": 6.962,
+      "submit_p50_ms": 8.66,
+      "submit_p95_ms": 14.319,
+      "rejected_503": 0,
+      "failed_reviews": 0,
+      "http_errors": 0
+    },
+    {
+      "rate_per_s": 4.0,
+      "sent": 138,
+      "drain_s": 33.9,
+      "completed": 138,
+      "throughput_per_s": 2.161,
+      "e2e_p50_s": 18.578,
+      "e2e_p95_s": 32.886,
+      "e2e_p99_s": 33.991,
+      "e2e_mean_s": 19.307,
+      "submit_p50_ms": 6.931,
+      "submit_p95_ms": 17.945,
+      "rejected_503": 0,
+      "failed_reviews": 0,
+      "http_errors": 0
+    }
+  ],
+  "metrics_after": {
+    "backend": "mock",
+    "model": "openai/gpt-oss-120b",
+    "workers": 8,
+    "queue_size": 0,
+    "queue_max": 200,
+    "reviews_by_status": {
+      "done": 328
+    },
+    "decisions": {},
+    "uptime_s": 212,
+    "rejected_queue_full": 0,
+    "llm_errors": 0,
+    "invalid_json_attempts": 0,
+    "pii_blocked": 0,
+    "queue_wait_s": {
+      "p50": 4.116,
+      "p95": 27.565
+    },
+    "llm_s": {
+      "p50": 3.3,
+      "p95": 5.43
+    },
+    "total_s": {
+      "p50": 7.315,
+      "p95": 30.973
+    }
+  }
+}

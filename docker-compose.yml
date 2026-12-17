@@ -1,0 +1,18 @@
+services:
+  api:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"  # behind a reverse proxy with TLS in the pilot
+    environment:
+      LLM_BACKEND: ${LLM_BACKEND:-mock}
+      LLM_BASE_URL: ${LLM_BASE_URL:-https://api.groq.com/openai/v1}
+      LLM_MODEL: ${LLM_MODEL:-openai/gpt-oss-120b}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      WORKERS: ${WORKERS:-8}
+      QUEUE_MAX: ${QUEUE_MAX:-200}
+    volumes:
+      - feedback-data:/app/var
+    restart: unless-stopped
+
+volumes:
+  feedback-data:
