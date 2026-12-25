@@ -7,3 +7,12 @@ __pycache__/
 .pytest_cache/
 .DS_Store
 bad_example.py
+
+# secrets
+.env
+.env.*
+!.env.example
+
+# service state
+var/
+*.sqlite3*

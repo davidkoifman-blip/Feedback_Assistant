@@ -1,0 +1,57 @@
+{
+  "scenario": "open",
+  "note": "docker --cpus 2 --memory 4g, mock LLM, 8 workers, queue 20: backpressure",
+  "duration_s": 30.0,
+  "service": {
+    "backend": "mock",
+    "model": "openai/gpt-oss-120b",
+    "workers": 8,
+    "queue_max": 20
+  },
+  "results": [
+    {
+      "rate_per_s": 4.0,
+      "sent": 130,
+      "drain_s": 13.5,
+      "completed": 90,
+      "throughput_per_s": 2.071,
+      "e2e_p50_s": 10.888,
+      "e2e_p95_s": 13.538,
+      "e2e_p99_s": 14.091,
+      "e2e_mean_s": 9.76,
+      "submit_p50_ms": 7.156,
+      "submit_p95_ms": 10.857,
+      "rejected_503": 40,
+      "failed_reviews": 0,
+      "http_errors": 0
+    }
+  ],
+  "metrics_after": {
+    "backend": "mock",
+    "model": "openai/gpt-oss-120b",
+    "workers": 8,
+    "queue_size": 0,
+    "queue_max": 20,
+    "reviews_by_status": {
+      "done": 90
+    },
+    "decisions": {},
+    "uptime_s": 44,
+    "rejected_queue_full": 40,
+    "llm_errors": 0,
+    "invalid_json_attempts": 0,
+    "pii_blocked": 0,
+    "queue_wait_s": {
+      "p50": 7.62,
+      "p95": 9.045
+    },
+    "llm_s": {
+      "p50": 3.367,
+      "p95": 5.838
+    },
+    "total_s": {
+      "p50": 10.772,
+      "p95": 13.455
+    }
+  }
+}

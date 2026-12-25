@@ -1,0 +1,29 @@
+science_essay_250: true=10 baseline=10 main=10 attempts=1
+  HTTP 429, waiting 1s
+  HTTP 429, waiting 4s
+  HTTP 429, waiting 3s
+  HTTP 429, waiting 1s
+  HTTP 429, waiting 6s
+  HTTP 429, waiting 4s
+  HTTP 429, waiting 3s
+  HTTP 429, waiting 7s
+  HTTP 429, waiting 1s
+  main attempt 1 failed: Model returned an invalid review structure
+  HTTP 429, waiting 11s
+  main attempt 2 failed: HTTP 400: {"error":{"message":"Failed to generate JSON. Please adjust your prompt. See 'failed_generation' for more deta
+  main attempt 3 failed: Model returned an invalid review structure
+  HTTP 429, waiting 11s
+  main attempt 4 failed: Model returned an invalid review structure
+  main attempt 5 failed: HTTP 400: {"error":{"message":"Failed to generate JSON. Please adjust your prompt. See 'failed_generation' for more deta
+science_essay_250: true=7 baseline=6 main=FAILED attempts=5
+  HTTP 429, waiting 3s
+  HTTP 429, waiting 5s
+  HTTP 429, waiting 351s
+  main attempt 1 failed: Model returned an invalid review structure
+  HTTP 429, waiting 679s
+  HTTP 429, waiting 1251s
+  HTTP 429, waiting 448s
+  HTTP 429, waiting 352s
+  HTTP 429, waiting 80s
+  HTTP 429, waiting 130s
+  HTTP 429, waiting 268s

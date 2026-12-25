@@ -1,0 +1,316 @@
+{
+  "mode": "eval",
+  "label": "v3",
+  "model": "openai/gpt-oss-120b",
+  "prompts_sha256_12": "25d797cba79d",
+  "main_attempts_max": 3,
+  "works": [
+    {
+      "task_id": "science_essay_250",
+      "true": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "baseline": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "baseline_unparsable": 0,
+      "main": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "main_attempts": 1,
+      "main_error": null
+    },
+    {
+      "task_id": "science_essay_250",
+      "true": [
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "baseline": [
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "baseline_unparsable": 0,
+      "main": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "main_attempts": 3,
+      "main_error": "HTTP 400: {\"error\":{\"message\":\"Failed to generate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"{\\"
+    },
+    {
+      "task_id": "book_review_150_180",
+      "true": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "baseline": [
+        0,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "baseline_unparsable": 0,
+      "main": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "main_attempts": 1,
+      "main_error": null
+    },
+    {
+      "task_id": "book_review_150_180",
+      "true": [
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      "baseline": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "baseline_unparsable": 0,
+      "main": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "main_attempts": 1,
+      "main_error": null
+    },
+    {
+      "task_id": "book_review_150_180",
+      "true": [
+        0,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "baseline": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      "baseline_unparsable": 0,
+      "main": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "main_attempts": 3,
+      "main_error": "HTTP 400: {\"error\":{\"message\":\"Failed to generate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"{\\"
+    },
+    {
+      "task_id": "book_review_150_180",
+      "true": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "baseline": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "baseline_unparsable": 0,
+      "main": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "main_attempts": 1,
+      "main_error": null
+    }
+  ],
+  "main_failed_works": 2,
+  "baseline_metrics_all": {
+    "works": 6,
+    "mae_sum": 2,
+    "macro_f1": 0.787,
+    "criteria_with_both_classes": 6,
+    "criteria_all_ones_in_truth": [
+      2,
+      3,
+      7,
+      8
+    ],
+    "criterion_accuracy": 0.7
+  },
+  "main_metrics_all_failures_as_zero": {
+    "works": 6,
+    "mae_sum": 3,
+    "macro_f1": 0.823,
+    "criteria_with_both_classes": 6,
+    "criteria_all_ones_in_truth": [
+      2,
+      3,
+      7,
+      8
+    ],
+    "criterion_accuracy": 0.667
+  },
+  "baseline_metrics_valid_works": {
+    "works": 4,
+    "mae_sum": 2,
+    "macro_f1": 0.88,
+    "criteria_with_both_classes": 5,
+    "criteria_all_ones_in_truth": [
+      2,
+      3,
+      7,
+      8,
+      10
+    ],
+    "criterion_accuracy": 0.8
+  },
+  "main_metrics_valid_works": {
+    "works": 4,
+    "mae_sum": 1,
+    "macro_f1": 0.931,
+    "criteria_with_both_classes": 5,
+    "criteria_all_ones_in_truth": [
+      2,
+      3,
+      7,
+      8,
+      10
+    ],
+    "criterion_accuracy": 0.85
+  }
+}

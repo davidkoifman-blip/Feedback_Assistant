@@ -1,0 +1,33 @@
+{
+  "note": "GET /metrics right after the real_groq.json run (same service process)",
+  "captured_at": "2026-12-15T17:18:43Z",
+  "metrics": {
+    "backend": "groq",
+    "model": "openai/gpt-oss-120b",
+    "workers": 8,
+    "queue_size": 0,
+    "queue_max": 200,
+    "reviews_by_status": {
+      "done": 4,
+      "failed": 5
+    },
+    "decisions": {},
+    "uptime_s": 188,
+    "rejected_queue_full": 0,
+    "llm_errors": 16,
+    "invalid_json_attempts": 13,
+    "pii_blocked": 0,
+    "queue_wait_s": {
+      "p50": 0.001,
+      "p95": 0.002
+    },
+    "llm_s": {
+      "p50": 8.867,
+      "p95": 64.388
+    },
+    "total_s": {
+      "p50": 97.764,
+      "p95": 177.55
+    }
+  }
+}
