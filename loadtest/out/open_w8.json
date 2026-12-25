@@ -1,0 +1,93 @@
+{
+  "scenario": "open",
+  "note": "mock LLM, 8 workers, queue 200",
+  "duration_s": 30.0,
+  "service": {
+    "backend": "mock",
+    "model": "openai/gpt-oss-120b",
+    "workers": 8,
+    "queue_max": 200
+  },
+  "results": [
+    {
+      "rate_per_s": 0.5,
+      "sent": 17,
+      "drain_s": 5.9,
+      "completed": 17,
+      "throughput_per_s": 0.474,
+      "e2e_p50_s": 3.852,
+      "e2e_p95_s": 4.915,
+      "e2e_p99_s": 5.065,
+      "e2e_mean_s": 3.87,
+      "submit_p50_ms": 5.381,
+      "submit_p95_ms": 8.204,
+      "rejected_503": 0,
+      "failed_reviews": 0,
+      "http_errors": 0
+    },
+    {
+      "rate_per_s": 1.0,
+      "sent": 30,
+      "drain_s": 3.5,
+      "completed": 30,
+      "throughput_per_s": 0.896,
+      "e2e_p50_s": 3.334,
+      "e2e_p95_s": 5.309,
+      "e2e_p99_s": 5.869,
+      "e2e_mean_s": 3.607,
+      "submit_p50_ms": 5.123,
+      "submit_p95_ms": 7.235,
+      "rejected_503": 0,
+      "failed_reviews": 0,
+      "http_errors": 0
+    },
+    {
+      "rate_per_s": 2.0,
+      "sent": 74,
+      "drain_s": 9.1,
+      "completed": 74,
+      "throughput_per_s": 1.895,
+      "e2e_p50_s": 5.867,
+      "e2e_p95_s": 9.297,
+      "e2e_p99_s": 9.766,
+      "e2e_mean_s": 5.842,
+      "submit_p50_ms": 4.333,
+      "submit_p95_ms": 7.247,
+      "rejected_503": 0,
+      "failed_reviews": 0,
+      "http_errors": 0
+    },
+    {
+      "rate_per_s": 3.0,
+      "sent": 88,
+      "drain_s": 11.3,
+      "completed": 88,
+      "throughput_per_s": 2.131,
+      "e2e_p50_s": 6.136,
+      "e2e_p95_s": 10.496,
+      "e2e_p99_s": 11.802,
+      "e2e_mean_s": 6.431,
+      "submit_p50_ms": 3.957,
+      "submit_p95_ms": 5.896,
+      "rejected_503": 0,
+      "failed_reviews": 0,
+      "http_errors": 0
+    },
+    {
+      "rate_per_s": 4.0,
+      "sent": 129,
+      "drain_s": 34.1,
+      "completed": 129,
+      "throughput_per_s": 2.013,
+      "e2e_p50_s": 16.751,
+      "e2e_p95_s": 31.456,
+      "e2e_p99_s": 33.118,
+      "e2e_mean_s": 17.142,
+      "submit_p50_ms": 4.084,
+      "submit_p95_ms": 9.848,
+      "rejected_503": 0,
+      "failed_reviews": 0,
+      "http_errors": 0
+    }
+  ]
+}

@@ -48,13 +48,62 @@
 
 ```text
 .
-├── README.md
-├── pyproject.toml              # зависимости и настройки Ruff
-├── .pre-commit-config.yaml     # хуки перед коммитом
-├── .gitignore
-└── docs/
-    └── ml_system_design_doc.md
+├── src/feedback_assistant/   # сервис инференса (ДЗ4)
+│   ├── api.py                # FastAPI: ручки /v1/reviews, /health, /ready, /metrics
+│   ├── jobs.py               # очередь, воркеры LLM, хранилище SQLite
+│   ├── llm.py                # клиент OpenAI-совместимого API и заглушка для нагрузки
+│   ├── pii.py                # маскировка личных данных до запроса к модели
+│   ├── extract.py            # текст из PDF, TXT, MD
+│   └── review_model.py       # промпт, схема ответа, парсер (из ДЗ3)
+├── tests/                    # pytest на сервис
+├── loadtest/                 # нагрузочный тест, результаты и графики
+├── experiments/hw3/          # бейзлайн и основная модель (ДЗ3)
+├── notebooks/                # EDA (ДЗ2)
+├── data/                     # обезличенные данные
+├── docs/ml_system_design_doc.md
+├── Dockerfile, docker-compose.yml
+└── pyproject.toml
 ```
+
+## Сервис инференса
+
+Преподаватель (или интерфейс) отправляет задание, критерии и работу. Сервис сразу отвечает `202` с id, а черновик готовит воркер в фоне. Оценку в Moodle сервис не отправляет.
+
+Запуск локально с реальной моделью (ключ в `.env`, переменная `GROQ_API_KEY` или `LLM_API_KEY`):
+
+```bash
+LLM_BACKEND=groq uvicorn feedback_assistant.api:app --port 8000
+```
+
+Без ключа, с заглушкой вместо модели (для разработки и нагрузки):
+
+```bash
+LLM_BACKEND=mock uvicorn feedback_assistant.api:app --port 8000
+```
+
+Документация ручек: http://localhost:8000/docs. Пример запроса:
+
+```bash
+curl -s -X POST localhost:8000/v1/reviews -H 'Content-Type: application/json' -d '{"task": "Write a 250-word essay on renewable energy.", "criteria": [{"text": "The text is relevant to the task", "max_points": 1}], "answer": "Renewable energy is ...", "language": "en"}'
+```
+
+Потом `GET /v1/reviews/{id}` до статуса `done` и `POST /v1/reviews/{id}/decision` с `accepted`, `edited` или `rejected`. Файл загружается через `POST /v1/reviews/upload` (multipart: `file`, `task`, `criteria` в JSON).
+
+В Docker:
+
+```bash
+docker compose up --build
+```
+
+Настройки — переменные окружения из `src/feedback_assistant/config.py`: `LLM_BACKEND`, `LLM_BASE_URL`, `LLM_MODEL`, `WORKERS`, `QUEUE_MAX` и лимиты на размер текста.
+
+Тесты:
+
+```bash
+pytest
+```
+
+Нагрузочный тест: [loadtest/README.md](loadtest/README.md).
 
 ## Установка
 
