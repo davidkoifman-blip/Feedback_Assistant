@@ -32,7 +32,7 @@ bash loadtest/run_docker.sh
 python loadtest/plot.py
 ```
 
-Графики сохраняются в `docs/figures/load_open.png` и `docs/figures/load_closed.png`.
+Графики сохраняются в `docs/figures/load_open.svg` и `docs/figures/load_closed.svg`.
 
 Без контейнера:
 

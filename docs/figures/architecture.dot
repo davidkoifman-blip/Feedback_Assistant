@@ -1,0 +1,16 @@
+digraph G {
+  graph [rankdir=TB, fontname="Helvetica", fontsize=12, nodesep=0.35, ranksep=0.45, bgcolor="white", compound=true];
+  node [shape=box, style="rounded,filled", fillcolor="#eef4fd", color="#257de0", fontname="Helvetica", fontsize=11];
+  edge [color="#666666", fontname="Helvetica", fontsize=10];
+  subgraph cluster_client { label="Клиенты"; color="#cccccc"; T [label="Преподаватель: экран пилота"]; M [label="Плагин Moodle, позже", style="rounded,dashed"]; }
+  subgraph cluster_edge { label="Периметр"; color="#cccccc"; RP [label="Reverse proxy: TLS, SSO ИТМО, лимит запросов"]; }
+  subgraph cluster_svc { label="Сервис Feedback Assistant, один процесс"; color="#cccccc";
+    API [label="FastAPI: приём, валидация, лимиты"]; EX [label="Извлечение текста: PDF, TXT, MD"]; PII [label="Маскировка ПДн"];
+    Q [label="Очередь asyncio, до QUEUE_MAX"]; W [label="Воркеры LLM, WORKERS шт."]; G [label="Проверка утечек перед вызовом"];
+    P [label="Парсер и валидация JSON по рубрике"]; MET [label="Мониторинг: /health, /ready, /metrics"]; }
+  DB [label="SQLite: задания, черновики,\nрешения, метрики", shape=cylinder, style=filled];
+  LLM [label="Провайдер LLM:\nOpenAI-совместимый API", fillcolor="#fef1ea", color="#f47230"];
+  T -> RP; M -> RP [style=dashed]; RP -> API; API -> EX; EX -> PII; API -> PII;
+  PII -> DB [label="обезличенный текст"]; PII -> Q; Q -> W; W -> G; G -> LLM [label="только обезличенный текст"];
+  LLM -> P [label="JSON"]; P -> DB; API -> DB [label="статус, черновик, решение"]; MET -> DB [dir=none];
+}

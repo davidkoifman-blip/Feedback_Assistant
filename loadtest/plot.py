@@ -1,4 +1,4 @@
-"""Charts for the design doc from loadtest/out/*.json -> docs/figures/load_*.png."""
+"""Charts for the design doc from loadtest/out/*.json -> docs/figures/load_*.svg."""
 
 from __future__ import annotations
 
@@ -8,6 +8,7 @@ from pathlib import Path
 import matplotlib
 
 matplotlib.use("Agg")
+matplotlib.rcParams["svg.hashsalt"] = "load"
 import matplotlib.pyplot as plt  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -96,7 +97,7 @@ def open_loop() -> None:
         y=0.995,
     )
     fig.tight_layout()
-    fig.savefig(FIG / "load_open.png", dpi=150)
+    fig.savefig(FIG / "load_open.svg", metadata={"Date": None})
 
 
 def closed_loop() -> None:
@@ -133,11 +134,11 @@ def closed_loop() -> None:
         y=0.995,
     )
     fig.tight_layout()
-    fig.savefig(FIG / "load_closed.png", dpi=150)
+    fig.savefig(FIG / "load_closed.svg", metadata={"Date": None})
 
 
 if __name__ == "__main__":
     FIG.mkdir(parents=True, exist_ok=True)
     open_loop()
     closed_loop()
-    print("saved", FIG / "load_open.png", FIG / "load_closed.png")
+    print("saved", FIG / "load_open.svg", FIG / "load_closed.svg")
