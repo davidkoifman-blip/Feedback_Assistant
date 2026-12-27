@@ -95,7 +95,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         """Readiness: workers run and the queue has room."""
         svc = service()
         alive = sum(not t.done() for t in svc._workers)
-        ok = alive == settings.workers and not svc.queue.full()
+        ok = alive == settings.workers and not svc.queue_full()
         return JSONResponse(
             {"ready": ok, "workers_alive": alive, "queue": svc.queue.qsize()},
             status_code=200 if ok else 503,

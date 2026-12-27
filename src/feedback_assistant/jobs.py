@@ -166,7 +166,9 @@ class ReviewService:
         self.store = store
         self.client = client
         self.metrics = Metrics()
-        self.queue: asyncio.Queue[str] = asyncio.Queue(maxsize=settings.queue_max)
+        # Unbounded on purpose: queue_max limits new requests (queue_full), while
+        # recovery after a restart must take back every unfinished job.
+        self.queue: asyncio.Queue[str] = asyncio.Queue()
         self._workers: list[asyncio.Task] = []
 
     # --- lifecycle -------------------------------------------------------------
@@ -186,18 +188,25 @@ class ReviewService:
         await self.client.aclose()
 
     # --- API operations --------------------------------------------------------
+    def queue_full(self) -> bool:
+        return 0 < self.settings.queue_max <= self.queue.qsize()
+
     def submit(self, request: ReviewRequest) -> tuple[str, int]:
-        if self.queue.full():
+        if self.queue_full():
             self.metrics.rejected_queue_full += 1
             raise QueueFullError
         names = request.student_names
         task = pii.mask(request.task, names)
         answer = pii.mask(request.answer, names)
-        criteria = [(c.text, c.max_points) for c in request.criteria]
+        rubric = [pii.mask(c.text, names) for c in request.criteria]
         counts: dict[str, int] = {}
-        for result in (task, answer):
+        for result in (task, answer, *rubric):
             for kind, n in result.counts.items():
                 counts[kind] = counts.get(kind, 0) + n
+        criteria = [
+            (masked.text, c.max_points)
+            for masked, c in zip(rubric, request.criteria, strict=True)
+        ]
         review_id = uuid.uuid4().hex
         self.store.insert(
             {

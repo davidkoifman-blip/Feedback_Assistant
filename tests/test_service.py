@@ -99,12 +99,49 @@ def test_model_never_sees_personal_data(monkeypatch):
         assert leaked not in seen[0]
 
 
+def test_criteria_are_masked_too(monkeypatch):
+    seen: list[str] = []
+    original = llm.MockClient.complete
+
+    async def spy(self, messages):
+        seen.append(json.dumps(messages, ensure_ascii=False))
+        return await original(self, messages)
+
+    monkeypatch.setattr(llm.MockClient, "complete", spy)
+    text = "Иван Петров cites sources, questions go to teacher@itmo.ru"
+    request = {**REQUEST, "criteria": [{"text": text, "max_points": 1}]}
+    with TestClient(create_app(settings())) as client:
+        created = client.post("/v1/reviews", json=request)
+        body = wait_done(client, created.json()["id"])
+    assert body["status"] == "done", body["error"]
+    for leaked in ("teacher@itmo.ru", "Петров", "Иван"):
+        assert leaked not in seen[0]
+    assert "[EMAIL]" in body["draft"]["criteria"][0]["criterion"]
+    assert body["pii_masked"]["email"] == 2  # the answer and the criterion
+
+
 def test_queue_full_answers_503():
     with TestClient(
         create_app(settings(workers=1, queue_max=1, mock_latency_median_s=1.0))
     ) as client:
         codes = [client.post("/v1/reviews", json=REQUEST).status_code for _ in range(4)]
     assert codes[0] == 202 and 503 in codes
+
+
+def test_restart_recovers_more_jobs_than_the_queue_holds(tmp_path):
+    db = str(tmp_path / "jobs.sqlite3")
+    slow = settings(db_path=db, workers=1, queue_max=3, mock_latency_median_s=30.0)
+    with TestClient(create_app(slow)) as client:  # stopped with unfinished jobs
+        ids = []
+        while (r := client.post("/v1/reviews", json=REQUEST)).status_code == 202:
+            ids.append(r.json()["id"])
+            time.sleep(0.05)  # let the worker take the first job
+    assert len(ids) == 4  # 1 running + 3 queued
+
+    smaller = settings(db_path=db, workers=1, queue_max=1)
+    with TestClient(create_app(smaller)) as client:
+        assert [wait_done(client, i)["status"] for i in ids] == ["done"] * 4
+        assert client.post("/v1/reviews", json=REQUEST).status_code == 202
 
 
 def test_limits_and_validation():
