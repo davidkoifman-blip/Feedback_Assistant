@@ -198,11 +198,15 @@ class ReviewService:
         names = request.student_names
         task = pii.mask(request.task, names)
         answer = pii.mask(request.answer, names)
-        criteria = [(c.text, c.max_points) for c in request.criteria]
+        rubric = [pii.mask(c.text, names) for c in request.criteria]
         counts: dict[str, int] = {}
-        for result in (task, answer):
+        for result in (task, answer, *rubric):
             for kind, n in result.counts.items():
                 counts[kind] = counts.get(kind, 0) + n
+        criteria = [
+            (masked.text, c.max_points)
+            for masked, c in zip(rubric, request.criteria, strict=True)
+        ]
         review_id = uuid.uuid4().hex
         self.store.insert(
             {

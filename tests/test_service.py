@@ -99,6 +99,27 @@ def test_model_never_sees_personal_data(monkeypatch):
         assert leaked not in seen[0]
 
 
+def test_criteria_are_masked_too(monkeypatch):
+    seen: list[str] = []
+    original = llm.MockClient.complete
+
+    async def spy(self, messages):
+        seen.append(json.dumps(messages, ensure_ascii=False))
+        return await original(self, messages)
+
+    monkeypatch.setattr(llm.MockClient, "complete", spy)
+    text = "Иван Петров cites sources, questions go to teacher@itmo.ru"
+    request = {**REQUEST, "criteria": [{"text": text, "max_points": 1}]}
+    with TestClient(create_app(settings())) as client:
+        created = client.post("/v1/reviews", json=request)
+        body = wait_done(client, created.json()["id"])
+    assert body["status"] == "done", body["error"]
+    for leaked in ("teacher@itmo.ru", "Петров", "Иван"):
+        assert leaked not in seen[0]
+    assert "[EMAIL]" in body["draft"]["criteria"][0]["criterion"]
+    assert body["pii_masked"]["email"] == 2  # the answer and the criterion
+
+
 def test_queue_full_answers_503():
     with TestClient(
         create_app(settings(workers=1, queue_max=1, mock_latency_median_s=1.0))
