@@ -107,6 +107,22 @@ def test_queue_full_answers_503():
     assert codes[0] == 202 and 503 in codes
 
 
+def test_restart_recovers_more_jobs_than_the_queue_holds(tmp_path):
+    db = str(tmp_path / "jobs.sqlite3")
+    slow = settings(db_path=db, workers=1, queue_max=3, mock_latency_median_s=30.0)
+    with TestClient(create_app(slow)) as client:  # stopped with unfinished jobs
+        ids = []
+        while (r := client.post("/v1/reviews", json=REQUEST)).status_code == 202:
+            ids.append(r.json()["id"])
+            time.sleep(0.05)  # let the worker take the first job
+    assert len(ids) == 4  # 1 running + 3 queued
+
+    smaller = settings(db_path=db, workers=1, queue_max=1)
+    with TestClient(create_app(smaller)) as client:
+        assert [wait_done(client, i)["status"] for i in ids] == ["done"] * 4
+        assert client.post("/v1/reviews", json=REQUEST).status_code == 202
+
+
 def test_limits_and_validation():
     with TestClient(create_app(settings(max_answer_chars=10))) as client:
         assert client.post("/v1/reviews", json=REQUEST).status_code == 413
